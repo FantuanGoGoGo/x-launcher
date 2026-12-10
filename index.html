@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>X Launcher — Theme Gallery</title>
+<meta name="description" content="Explore illustrated Android launcher themes and preview each home screen, app drawer, and settings design.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="theme-color" content="#111a28">
+<meta property="og:title" content="X Launcher Theme Gallery">
+<meta property="og:description" content="Explore the artwork, icons, and layouts available for your Android home screen.">
+<meta property="og:image" content="https://fantuangogogo.github.io/x-launcher/media/demo-cover.jpg">
+<meta property="og:url" content="https://fantuangogogo.github.io/x-launcher/">
+<link rel="canonical" href="https://fantuangogogo.github.io/x-launcher/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/launcher-mark.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="exhibition.css">
+<link rel="stylesheet" href="frame.css">
+<link rel="stylesheet" href="feedback.css">
+<script defer src="catalog.js"></script>
+<script defer src="feedback.js"></script>
+<script defer src="gallery.js"></script>
+</head>
+<body class="immersive">
+<a class="skip" href="#gallery">Skip to the theme gallery</a>
+<header class="masthead" id="top">
+  <div class="wrap nav">
+    <a class="wordmark" href="#top" aria-label="X Launcher home">
+      <img src="media/launcher-mark.png" width="32" height="32" alt="">
+      X Launcher
+    </a>
+    <nav aria-label="Main">
+      <a href="#gallery">Gallery</a>
+      <a href="#demo">Demo</a>
+      <a class="nav-beta" href="#beta">Join the beta</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero room" aria-labelledby="hero-title">
+    <div class="wrap room-layout">
+      <div class="room-intro">
+        <h1 id="hero-title">The Theme <em>Gallery.</em></h1>
+        <div class="room-intro-right">
+          <p id="catalog-size">161 Android themes across 10 collections</p>
+          <a class="button room-browse" href="#gallery">Browse all themes</a>
+        </div>
+      </div>
+      <div class="exhibit" id="featured" aria-label="Featured launcher themes">
+        <div class="exhibit-art" id="feature-art" aria-hidden="true"></div>
+        <div class="exhibit-phones" aria-label="Swipe or select a theme to bring it forward">
+          <button class="art-phone" type="button" data-feature-slot="0" data-rank="-2"><img alt="" width="539" height="1211" draggable="false"></button>
+          <button class="art-phone" type="button" data-feature-slot="1" data-rank="-1"><img alt="" width="539" height="1211" draggable="false"></button>
+          <button class="art-phone" type="button" data-feature-slot="2" data-rank="0"><img alt="" width="539" height="1211" draggable="false"></button>
+          <button class="art-phone" type="button" data-feature-slot="3" data-rank="1"><img alt="" width="539" height="1211" draggable="false"></button>
+          <button class="art-phone" type="button" data-feature-slot="4" data-rank="2"><img alt="" width="539" height="1211" draggable="false"></button>
+        </div>
+        <div class="feedback-actions" id="featured-feedback" aria-label="Theme feedback">
+          <button type="button" data-feedback="like"><img src="media/like-symbol.png" alt="" width="20" height="20"><span>Like</span></button>
+          <button type="button" data-feedback="comment"><img src="media/comment-symbol.png" alt="" width="20" height="20"><span>Comment</span></button>
+          <button type="button" data-feedback="share"><img src="media/share-symbol.png" alt="" width="20" height="20"><span>Share</span></button>
+        </div>
+        <div class="exhibit-caption">
+          <div class="feature-meta">
+            <p class="feature-group" id="feature-group">Illustrated</p>
+            <h2 id="feature-title">Starry Night</h2>
+          </div>
+          <div class="feature-controls" aria-label="Change featured theme">
+            <button type="button" id="previous-feature" aria-label="Previous featured theme">Prev</button>
+            <button type="button" id="play-feature" aria-label="Play featured themes" aria-pressed="false">Play</button>
+            <button type="button" id="next-feature" aria-label="Next featured theme">Next</button>
+          </div>
+          <p class="feature-index" id="feature-index" aria-hidden="true">01 / 12</p>
+        </div>
+        <p class="sr-only" id="feature-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="gallery-heading">
+        <h2 id="gallery-title">Explore the collection.</h2>
+        <div class="search-field">
+          <label for="theme-search" class="sr-only">Search themes</label>
+          <span class="search-mark" aria-hidden="true"></span>
+          <input id="theme-search" type="search" placeholder="Search themes" autocomplete="off">
+        </div>
+      </div>
+      <div class="gallery-tools">
+        <div class="collections" id="collections" aria-label="Filter by collection"></div>
+        <p class="result-count" id="result-count" role="status"></p>
+      </div>
+      <div class="theme-grid" id="theme-grid"></div>
+      <div class="empty" id="result-empty" hidden>
+        <p>No themes match your search.</p>
+        <button class="button subtle" type="button" id="reset-filter">Clear filters</button>
+      </div>
+      <div class="more" id="more-wrap">
+        <button class="button subtle" type="button" id="show-more">Show more themes</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section" id="demo" aria-labelledby="demo-title">
+    <div class="wrap demo-layout">
+      <div class="demo-copy">
+        <h2 id="demo-title">One tap changes the whole look.</h2>
+        <p>Watch themes change across the first and second home screens, then take a look at the widget page.</p>
+      </div>
+      <video width="960" height="540" controls playsinline preload="none" poster="media/demo-cover.jpg" aria-label="X Launcher demo">
+        <source src="media/demo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+</main>
+<footer class="closing" id="beta">
+  <div class="wrap footer-layout">
+    <div>
+      <h2>Join the Android beta.</h2>
+      <p>Tell me which theme you’d try and what phone you use.</p>
+    </div>
+    <a class="button primary" href="https://www.reddit.com/r/ShowYourApp/comments/1ygy7dv/im_building_an_android_launcher_around/">Share feedback on Reddit</a>
+  </div>
+</footer>
+
+<dialog id="theme-dialog" aria-labelledby="detail-title">
+  <div class="detail">
+    <button class="close-detail" id="close-detail" type="button" aria-label="Close theme preview">×</button>
+    <div class="detail-art" id="detail-art">
+      <div class="detail-device"><img id="detail-image" alt="" width="539" height="1211"></div>
+    </div>
+    <div class="detail-copy">
+      <p class="eyebrow" id="detail-group"></p>
+      <h2 id="detail-title"></h2>
+      <p class="detail-description" id="detail-description"></p>
+      <div class="preview-controls" id="preview-controls" aria-label="Choose a preview screen">
+        <button type="button" data-screen="home" aria-pressed="true">Home</button>
+        <button type="button" data-screen="apps" aria-pressed="false">App drawer</button>
+        <button type="button" data-screen="settings" aria-pressed="false">Settings</button>
+      </div>
+      <div class="feedback-actions" id="detail-feedback" aria-label="Theme feedback">
+          <button type="button" data-feedback="like"><img src="media/like-symbol.png" alt="" width="20" height="20"><span>Like</span></button>
+          <button type="button" data-feedback="comment"><img src="media/comment-symbol.png" alt="" width="20" height="20"><span>Comment</span></button>
+          <button type="button" data-feedback="share"><img src="media/share-symbol.png" alt="" width="20" height="20"><span>Share</span></button>
+        </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-title">
+  <button class="feedback-close" type="button" aria-label="Close feedback">×</button>
+  <header class="feedback-theme">
+    <img id="feedback-image" width="31" height="69" alt="">
+    <div>
+      <p class="feedback-kicker" id="feedback-theme"></p>
+      <h2 id="feedback-title">Leave a comment</h2>
+    </div>
+  </header>
+  <p class="feedback-description">Your comment goes directly to the X Launcher developer.</p>
+  <form id="feedback-form" method="post" target="_blank" rel="noopener"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSdHAnsVo3IMkAwRDRwUr_PCjiFabJVWnSUnG4N3qELRTMeENg/formResponse">
+    <input id="feedback-subject" name="entry.91519818" type="hidden">
+    <label for="feedback-note">Your feedback</label>
+    <textarea id="feedback-note" name="entry.42854536" rows="4" maxlength="2000" required autofocus
+              placeholder="What stood out? What would you change?"></textarea>
+    <button type="submit" class="feedback-send">Send feedback</button>
+  </form>
+</dialog>
+<dialog id="share-dialog" class="feedback-dialog" aria-labelledby="share-title">
+  <button class="feedback-close" type="button" aria-label="Close sharing">×</button>
+  <h2 id="share-title">Share this theme</h2>
+  <label for="theme-link">Theme link</label>
+  <input id="theme-link" type="url" readonly>
+</dialog>
+<div class="feedback-toast" id="feedback-status" role="status"></div>
+</body>
+</html>
