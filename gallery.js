@@ -1,35 +1,25 @@
-const {themes, groups, featured} = THEME_CATALOG;
+const {themes, featured} = THEME_CATALOG;
 const byId = new Map(themes.map(theme => [theme.id, theme]));
 const featuredThemes = featured.map(id => byId.get(id));
 const featuredIds = new Set(featured);
-const orderedThemes = [...featuredThemes, ...themes.filter(theme => !featuredIds.has(theme.id))];
-const featuredArt = {
-  starry: 'media/van-gogh.webp',
-  pillowfight: 'media/pillow-fight.webp',
-  papercut: 'media/paper-cut.webp',
-};
-const pageSize = 16;
 const gallery = {
-  collections: document.querySelector('#collections'),
   count: document.querySelector('#result-count'),
   grid: document.querySelector('#theme-grid'),
   empty: document.querySelector('#result-empty'),
-  more: document.querySelector('#more-wrap'),
-  moreButton: document.querySelector('#show-more'),
   search: document.querySelector('#theme-search'),
 };
 const detail = {
   dialog: document.querySelector('#theme-dialog'),
-  art: document.querySelector('#detail-art'),
   title: document.querySelector('#detail-title'),
   group: document.querySelector('#detail-group'),
   description: document.querySelector('#detail-description'),
   image: document.querySelector('#detail-image'),
+  device: document.querySelector('.detail-device'),
+  credit: document.querySelector('#preview-credit'),
   buttons: [...document.querySelectorAll('#preview-controls button')],
 };
 const exhibit = {
   title: document.querySelector('#feature-title'),
-  group: document.querySelector('#feature-group'),
   art: document.querySelector('#feature-art'),
   phones: [...document.querySelectorAll('[data-feature-slot]')],
   play: document.querySelector('#play-feature'),
@@ -37,9 +27,7 @@ const exhibit = {
   index: document.querySelector('#feature-index'),
   rail: document.querySelector('.exhibit-phones'),
 };
-const screens = {home: 'home screen', apps: 'app drawer', settings: 'settings screen'};
-let activeCollection = '';
-let pageLimit = pageSize;
+const screens = {home: 'home screen', widgets: 'widget page', news: 'news page'};
 let featureIndex = 0;
 let featureTimer = null;
 let shownTheme = null;
@@ -55,18 +43,13 @@ function palette(theme) {
   return [colors[1] || colors[0] || '#7c8caa', colors[2] || colors[0] || '#263653'];
 }
 
-function colorMat(element, theme) {
-  const [start, end] = palette(theme);
-  element.style.setProperty('--mat-a', start);
-  element.style.setProperty('--mat-b', end);
-}
-
 function createCard(theme) {
   const button = document.createElement('button');
   button.className = 'theme-card';
   button.type = 'button';
   button.setAttribute('aria-label', 'Preview ' + theme.title);
   const label = document.createElement('span');
+  label.className = 'card-label';
   const name = document.createElement('span');
   name.className = 'card-title';
   name.textContent = theme.title;
@@ -77,7 +60,6 @@ function createCard(theme) {
 
   const mat = document.createElement('span');
   mat.className = 'theme-mat';
-  colorMat(mat, theme);
   const image = document.createElement('img');
   image.src = theme.previews.home;
   image.width = 539;
@@ -86,68 +68,28 @@ function createCard(theme) {
   image.decoding = 'async';
   image.alt = '';
   mat.append(image);
-  button.append(label, mat);
+  button.append(mat, label);
   button.addEventListener('click', () => openTheme(theme));
   return button;
 }
 
-function renderGallery(reset = true) {
-  if (reset) {
-    pageLimit = pageSize;
-    gallery.grid.replaceChildren();
-  }
+function renderGallery() {
   const tokens = simplify(gallery.search.value.trim()).split(/\s+/).filter(Boolean);
-  const matched = orderedThemes.filter(theme =>
-    (!activeCollection || theme.group === activeCollection)
-    && tokens.every(word => index.get(theme.id).includes(word))
-  );
-  const end = Math.min(pageLimit, matched.length);
-  const fragment = document.createDocumentFragment();
-  for (const theme of matched.slice(gallery.grid.childElementCount, end)) fragment.append(createCard(theme));
-  gallery.grid.append(fragment);
-  gallery.count.textContent = end < matched.length
-    ? 'Showing ' + end + ' of ' + matched.length + ' themes'
-    : matched.length + (matched.length === 1 ? ' theme' : ' themes');
+  const matched = themes.filter(theme => tokens.every(word => index.get(theme.id).includes(word)));
+  gallery.grid.replaceChildren(...matched.map(createCard));
+  gallery.count.textContent = matched.length + (matched.length === 1 ? ' theme' : ' themes');
   gallery.empty.hidden = matched.length !== 0;
-  gallery.more.hidden = end >= matched.length;
-  if (!gallery.more.hidden) {
-    const remaining = Math.min(pageSize, matched.length - end);
-    gallery.moreButton.textContent = 'Show ' + remaining + (remaining === 1 ? ' more theme' : ' more themes');
-  }
 }
-
-function selectCollection(group) {
-  activeCollection = group;
-  for (const button of gallery.collections.children) {
-    button.setAttribute('aria-pressed', String(button.dataset.group === group));
-  }
-  renderGallery();
-}
-
-for (const group of ['', ...groups]) {
-  const control = document.createElement('button');
-  control.type = 'button';
-  control.textContent = group || 'All';
-  control.dataset.group = group;
-  control.setAttribute('aria-pressed', String(group === ''));
-  control.addEventListener('click', () => selectCollection(group));
-  gallery.collections.append(control);
-}
-
-gallery.search.addEventListener('input', () => renderGallery());
-gallery.moreButton.addEventListener('click', () => {
-  const firstNewIndex = gallery.grid.childElementCount;
-  pageLimit += pageSize;
-  renderGallery(false);
-  if (gallery.more.hidden) gallery.grid.children[firstNewIndex]?.focus({preventScroll: true});
-});
+gallery.search.addEventListener('input', renderGallery);
 document.querySelector('#reset-filter').addEventListener('click', () => {
   gallery.search.value = '';
-  selectCollection('');
+  renderGallery();
   gallery.search.focus();
 });
 
 function setPreview(screen) {
+  detail.device.dataset.screen = screen;
+  detail.credit.hidden = screen !== 'news';
   detail.image.src = shownTheme.previews[screen];
   detail.image.alt = shownTheme.title + ' ' + screens[screen];
   for (const button of detail.buttons) button.setAttribute('aria-pressed', String(button.dataset.screen === screen));
@@ -160,7 +102,6 @@ function openTheme(theme) {
   detail.group.textContent = theme.group;
   detail.description.textContent = theme.description;
   detail.description.hidden = !theme.description;
-  colorMat(detail.art, theme);
   setPreview('home');
   renderFeedback(detail.dialog.querySelector(".feedback-actions"), theme);
   detail.dialog.showModal();
@@ -181,14 +122,11 @@ function renderFeature(announce = true) {
   const theme = themeAt(0);
   renderFeedback(document.querySelector("#featured-feedback"), theme);
   exhibit.title.textContent = theme.title;
-  exhibit.group.textContent = theme.group;
   exhibit.index.textContent = String(featureIndex + 1).padStart(2, '0') + ' / ' + featuredThemes.length;
 
-  const wallpaper = theme.id === 'starry' ? 'media/starry-wall.webp' : theme.stageArt;
   const [start, end] = palette(theme);
-  exhibit.art.style.backgroundImage = wallpaper
-    ? 'url("' + wallpaper + '")'
-    : 'linear-gradient(140deg,' + start + ',' + end + ')';
+  exhibit.art.style.setProperty('--exhibit-a', start);
+  exhibit.art.style.setProperty('--exhibit-b', end);
 
   const placements = [-2,-1,0,1,2].map(rank => ({rank, theme: themeAt(rank)}));
   const wanted = new Set(placements.map(entry => entry.theme.id));
@@ -199,14 +137,12 @@ function renderFeature(announce = true) {
     if (!existing) {
       const image = button.querySelector('img');
       button.dataset.theme = displayed.id;
-      image.src = featuredArt[displayed.id] || displayed.previews.home;
+      image.src = displayed.previews.home;
       button.dataset.arriving = '';
     }
     button.dataset.rank = String(rank);
     button.tabIndex = rank === 0 ? 0 : -1;
     button.setAttribute('aria-label', (rank === 0 ? 'Preview ' : 'Feature ') + displayed.title);
-    const paletteStart = palette(displayed)[0];
-    button.style.setProperty('--frame-tint', paletteStart);
     if (!existing) requestAnimationFrame(() => requestAnimationFrame(() => delete button.dataset.arriving));
   }
   if (announce) {
@@ -276,7 +212,6 @@ document.querySelector('#featured').addEventListener('keydown', event => {
   stepFeature(direction);
   if (focusedFrame) exhibit.rail.querySelector('[data-rank="0"]').focus({preventScroll: true});
 });
-document.querySelector('#catalog-size').textContent = themes.length + ' Android themes across ' + groups.length + ' collections';
 const linkedTheme = byId.get(new URLSearchParams(location.search).get('theme'));
 if (linkedTheme && featuredIds.has(linkedTheme.id)) featureIndex = featured.indexOf(linkedTheme.id);
 renderFeature(false);
