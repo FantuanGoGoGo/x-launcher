@@ -4,6 +4,20 @@
   outline:1px solid var(--frame-line);
   outline-offset:0;
 }
+.theme-mat,.detail-device {position:relative}
+
+[data-preview-state="failed"] img {visibility:hidden}
+[data-preview-state="failed"]::after {
+  position:absolute;
+  inset:0 6px;
+  display:grid;
+  place-items:center;
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  content:"Screenshot unavailable";
+}
+#retry-preview {margin-top:10px}
 .art-phone:focus-visible {
   outline:3px solid var(--accent);
   outline-offset:4px;

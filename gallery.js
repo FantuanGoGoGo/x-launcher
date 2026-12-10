@@ -16,6 +16,7 @@ const detail = {
   image: document.querySelector('#detail-image'),
   device: document.querySelector('.detail-device'),
   credit: document.querySelector('#preview-credit'),
+  retry: document.querySelector('#retry-preview'),
   buttons: [...document.querySelectorAll('#preview-controls button')],
 };
 const exhibit = {
@@ -43,6 +44,31 @@ function palette(theme) {
   return [colors[1] || colors[0] || '#7c8caa', colors[2] || colors[0] || '#263653'];
 }
 
+function loadPreview(image, path, alt = '', onState = () => {}) {
+  const original = new URL(path, document.baseURI);
+  const frame = image.parentElement;
+  let retried = false;
+  const show = state => {
+    frame.dataset.previewState = state;
+    onState(state);
+  };
+  image.alt = alt;
+  image.onload = () => show('ready');
+  image.onerror = () => {
+    if (retried) {
+      show('failed');
+      return;
+    }
+    retried = true;
+    const retry = new URL(original);
+    retry.searchParams.set('retry', String(Date.now()));
+    image.src = retry.href;
+  };
+  show('loading');
+  image.src = original.href;
+  if (image.complete && image.naturalWidth > 0) show('ready');
+}
+
 function createCard(theme) {
   const button = document.createElement('button');
   button.className = 'theme-card';
@@ -61,13 +87,13 @@ function createCard(theme) {
   const mat = document.createElement('span');
   mat.className = 'theme-mat';
   const image = document.createElement('img');
-  image.src = theme.previews.home;
   image.width = 539;
   image.height = 1211;
   image.loading = 'lazy';
   image.decoding = 'async';
   image.alt = '';
   mat.append(image);
+  loadPreview(image, theme.previews.home);
   button.append(mat, label);
   button.addEventListener('click', () => openTheme(theme));
   return button;
@@ -90,8 +116,8 @@ document.querySelector('#reset-filter').addEventListener('click', () => {
 function setPreview(screen) {
   detail.device.dataset.screen = screen;
   detail.credit.hidden = screen !== 'news';
-  detail.image.src = shownTheme.previews[screen];
-  detail.image.alt = shownTheme.title + ' ' + screens[screen];
+  loadPreview(detail.image, shownTheme.previews[screen], shownTheme.title + ' ' + screens[screen],
+    state => { detail.retry.hidden = state !== 'failed'; });
   for (const button of detail.buttons) button.setAttribute('aria-pressed', String(button.dataset.screen === screen));
 }
 function openTheme(theme) {
@@ -107,6 +133,7 @@ function openTheme(theme) {
   detail.dialog.showModal();
 }
 for (const button of detail.buttons) button.addEventListener('click', () => setPreview(button.dataset.screen));
+detail.retry.addEventListener('click', () => setPreview(detail.device.dataset.screen));
 document.querySelector('#close-detail').addEventListener('click', () => detail.dialog.close());
 detail.dialog.addEventListener('click', event => {
   if (event.target === detail.dialog) detail.dialog.close();
@@ -137,7 +164,7 @@ function renderFeature(announce = true) {
     if (!existing) {
       const image = button.querySelector('img');
       button.dataset.theme = displayed.id;
-      image.src = displayed.previews.home;
+      loadPreview(image, displayed.previews.home);
       button.dataset.arriving = '';
     }
     button.dataset.rank = String(rank);

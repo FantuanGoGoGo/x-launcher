@@ -18,11 +18,11 @@
 <link rel="stylesheet" href="fonts.css?v=terracotta">
 <link rel="stylesheet" href="style.css?v=terracotta">
 <link rel="stylesheet" href="exhibition.css?v=terracotta">
-<link rel="stylesheet" href="frame.css?v=terracotta">
+<link rel="stylesheet" href="frame.css?v=preview-retry">
 <link rel="stylesheet" href="feedback.css?v=terracotta">
 <script defer src="catalog.js?v=curated-themes"></script>
 <script defer src="feedback.js?v=gallery-20"></script>
-<script defer src="gallery.js?v=gallery-20"></script>
+<script defer src="gallery.js?v=preview-retry"></script>
 </head>
 <body class="immersive">
 <a class="skip" href="#gallery">Skip to the theme gallery</a>
@@ -135,6 +135,7 @@
         <button type="button" data-screen="widgets" aria-pressed="false">Widgets</button>
         <button type="button" data-screen="news" aria-pressed="false">News</button>
       </div>
+      <button class="button" id="retry-preview" type="button" hidden>Reload screenshot</button>
       <p id="preview-credit" class="preview-credit" hidden>
         <a href="https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/">News image credits</a>
       </p>
