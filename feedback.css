@@ -6,9 +6,9 @@
   justify-content:center;
   margin:0 auto 5px;
   padding:0 4px;
-  border:1px solid #dedee3;
+  border:1px solid var(--line);
   border-radius:25px;
-  background:var(--page);
+  background:var(--raised);
 }
 .feedback-actions button {
   display:flex;
@@ -24,21 +24,21 @@
   font-size:13px;
   font-weight:550;
 }
-.feedback-actions button:hover {background:var(--surface)}
-.feedback-actions button[aria-pressed="true"] {color:var(--blue)}
-.feedback-actions img {width:17px;height:17px;filter:brightness(0);opacity:.72}
-.feedback-actions button[aria-pressed="true"] img {filter:none;opacity:1}
+.feedback-actions button:hover {background:var(--active)}
+.feedback-actions button[aria-pressed="true"] {color:var(--accent)}
+.feedback-actions img {width:17px;height:17px;filter:brightness(0) invert(1);opacity:.8}
+.feedback-actions button[aria-pressed="true"] img {opacity:1}
 .detail-copy .feedback-actions {margin:10px 0 0}
 .feedback-dialog {width:min(440px,calc(100% - 28px));padding:24px}
 .feedback-theme {display:flex;align-items:center;gap:10px;padding-right:38px}
-.feedback-theme img {width:31px;height:69px;object-fit:cover;border-radius:4px;outline:1px solid #12121622}
+.feedback-theme img {width:31px;height:69px;object-fit:cover;border-radius:4px;outline:1px solid var(--frame-line)}
 .feedback-kicker {font-size:13px;line-height:1.4;color:var(--muted)}
 .feedback-theme h2,#share-dialog h2 {margin-top:3px;font-size:29px;line-height:1.08;letter-spacing:-.045em}
 .feedback-description {margin-top:12px;font-size:15px;color:var(--muted);line-height:1.5}
 .feedback-dialog label {display:block;margin:15px 0 6px;font-size:14px;font-weight:550}
 .feedback-dialog textarea,#theme-link {
   width:100%;
-  border:1px solid var(--line);
+  border:1px solid var(--control-line);
   border-radius:10px;
   padding:10px;
   background:var(--surface);
@@ -53,12 +53,12 @@
   min-height:44px;
   border:0;
   border-radius:23px;
-  color:white;
-  background:var(--blue);
+  color:var(--accent-ink);
+  background:var(--accent);
   font-size:14px;
   font-weight:600;
 }
-.feedback-send:hover {background:var(--blue-hover)}
+.feedback-send:hover {background:var(--accent-hover)}
 #share-dialog h2 {padding-right:36px}
 .feedback-toast:not(:empty) {
   position:fixed;
@@ -68,9 +68,9 @@
   transform:translateX(-50%);
   padding:10px 16px;
   border-radius:23px;
-  background:var(--ink);
-  color:white;
+  background:var(--accent);
+  color:var(--accent-ink);
   max-width:calc(100% - 28px);
   text-align:center;
-  box-shadow:0 8px 24px #0003;
+  box-shadow:0 8px 24px var(--shade);
 }

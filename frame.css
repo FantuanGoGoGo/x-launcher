@@ -1,11 +1,11 @@
 .art-phone,.theme-mat,.detail-device {
   border-radius:8px;
   overflow:hidden;
-  outline:1px solid #11131b22;
+  outline:1px solid var(--frame-line);
   outline-offset:0;
 }
 .art-phone:focus-visible {
-  outline:3px solid var(--blue);
+  outline:3px solid var(--accent);
   outline-offset:4px;
 }
 .art-phone img,.theme-mat img,.detail-device img {
