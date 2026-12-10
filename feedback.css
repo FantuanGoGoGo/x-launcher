@@ -4,7 +4,7 @@
   max-width:100%;
   align-items:center;
   justify-content:center;
-  margin:0 auto 5px;
+  margin:0 auto 11px;
   padding:0 4px;
   border:1px solid var(--line);
   border-radius:25px;
@@ -33,7 +33,7 @@
 .feedback-theme {display:flex;align-items:center;gap:10px;padding-right:38px}
 .feedback-theme img {width:31px;height:69px;object-fit:cover;border-radius:4px;outline:1px solid var(--frame-line)}
 .feedback-kicker {font-size:13px;line-height:1.4;color:var(--muted)}
-.feedback-theme h2,#share-dialog h2 {margin-top:3px;font-size:29px;line-height:1.08;letter-spacing:-.045em}
+.feedback-theme h2,#share-dialog h2 {margin-top:3px;font:400 36px/.99 var(--display);letter-spacing:-.022em}
 .feedback-description {margin-top:12px;font-size:15px;color:var(--muted);line-height:1.5}
 .feedback-dialog label {display:block;margin:15px 0 6px;font-size:14px;font-weight:550}
 .feedback-dialog textarea,#theme-link {
