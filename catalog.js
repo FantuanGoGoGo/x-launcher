@@ -71,30 +71,6 @@ const THEME_CATALOG = {
       "colors": []
     },
     {
-      "id": "chubby",
-      "title": "Chubby",
-      "group": "Illustrated",
-      "description": "Fat outlines, candy colours, a little picture for every app.",
-      "tags": [
-        "cute",
-        "colorful",
-        "cartoon",
-        "pastel",
-        "art",
-        "live"
-      ],
-      "previews": {
-        "home": "media/themes/chubby-home-455677d8.webp",
-        "widgets": "media/themes/chubby-widgets.webp",
-        "news": "media/themes/chubby-news.webp"
-      },
-      "colors": [
-        "#FFF6EA",
-        "#FFD766",
-        "#FF9DB6"
-      ]
-    },
-    {
       "id": "crayon",
       "title": "Crayon",
       "group": "Illustrated",
@@ -117,122 +93,6 @@ const THEME_CATALOG = {
         "#FBF7EC",
         "#F7C933",
         "#E8453C"
-      ]
-    },
-    {
-      "id": "nouveau",
-      "title": "Art Nouveau",
-      "group": "Illustrated",
-      "description": "Whiplash vines and lilies, the way 1900 drew them.",
-      "tags": [
-        "flowers",
-        "elegant",
-        "retro",
-        "art",
-        "nature"
-      ],
-      "previews": {
-        "home": "media/themes/nouveau-home-faa16fc9.webp",
-        "widgets": "media/themes/nouveau-widgets.webp",
-        "news": "media/themes/nouveau-news.webp"
-      },
-      "colors": [
-        "#F3EAD3",
-        "#C9B77A",
-        "#7C8B4A"
-      ]
-    },
-    {
-      "id": "popart",
-      "title": "Pop art",
-      "group": "Illustrated",
-      "description": "Comic-book colour with halftone dots and thick ink.",
-      "tags": [
-        "cartoon",
-        "colorful",
-        "funny",
-        "retro",
-        "art"
-      ],
-      "previews": {
-        "home": "media/themes/popart-home-7e96b514.webp",
-        "widgets": "media/themes/popart-widgets.webp",
-        "news": "media/themes/popart-news.webp"
-      },
-      "colors": [
-        "#FFD500",
-        "#FF3B4E",
-        "#1FA2E0"
-      ]
-    },
-    {
-      "id": "bauhaus",
-      "title": "Bauhaus",
-      "group": "Ink & print",
-      "description": "Red, yellow, blue and black. Flat shapes and thin rules.",
-      "tags": [
-        "minimal",
-        "colorful",
-        "retro",
-        "art",
-        "free"
-      ],
-      "previews": {
-        "home": "media/themes/bauhaus-home-83c59076.webp",
-        "widgets": "media/themes/bauhaus-widgets.webp",
-        "news": "media/themes/bauhaus-news.webp"
-      },
-      "colors": [
-        "#EEE7D8",
-        "#D4352A",
-        "#F0B323"
-      ]
-    },
-    {
-      "id": "blueprint",
-      "title": "Blueprint",
-      "group": "Retro",
-      "description": "White lines on drafting blue, dimension marks and all.",
-      "tags": [
-        "blue",
-        "minimal",
-        "retro",
-        "dark"
-      ],
-      "previews": {
-        "home": "media/themes/blueprint-home-9e2dcb74.webp",
-        "widgets": "media/themes/blueprint-widgets.webp",
-        "news": "media/themes/blueprint-news.webp"
-      },
-      "colors": [
-        "#1D4E89",
-        "#215A9C",
-        "#1D4E89"
-      ]
-    },
-    {
-      "id": "aurora",
-      "title": "Aurora",
-      "group": "Mood",
-      "description": "Night-sky navy with aurora green. Icons like small jewels.",
-      "tags": [
-        "sky",
-        "green",
-        "calm",
-        "nature",
-        "dark",
-        "live",
-        "free"
-      ],
-      "previews": {
-        "home": "media/themes/aurora-home-a22a6756.webp",
-        "widgets": "media/themes/aurora-widgets.webp",
-        "news": "media/themes/aurora-news.webp"
-      },
-      "colors": [
-        "#061029",
-        "#2A2A7A",
-        "#25C79A"
       ]
     },
     {
@@ -288,41 +148,73 @@ const THEME_CATALOG = {
       ]
     },
     {
-      "id": "glass",
-      "title": "Glass",
-      "group": "Clean",
-      "description": "Frosted glass panels, and an App Library on the last page.",
+      "id": "popart",
+      "title": "Pop art",
+      "group": "Illustrated",
+      "description": "Comic-book colour with halftone dots and thick ink.",
       "tags": [
+        "cartoon",
         "colorful",
-        "minimal",
-        "free"
+        "funny",
+        "retro",
+        "art"
       ],
       "previews": {
-        "home": "media/themes/glass-home-ab62e614.webp",
-        "widgets": "media/themes/glass-widgets.webp",
-        "news": "media/themes/glass-news.webp"
+        "home": "media/themes/popart-home-7e96b514.webp",
+        "widgets": "media/themes/popart-widgets.webp",
+        "news": "media/themes/popart-news.webp"
       },
-      "colors": []
+      "colors": [
+        "#FFD500",
+        "#FF3B4E",
+        "#1FA2E0"
+      ]
     },
     {
-      "id": "neon",
-      "title": "Neon",
-      "group": "Retro",
-      "description": "Near-black, drawn in outlines that glow.",
+      "id": "stained",
+      "title": "Stained glass",
+      "group": "Illustrated",
+      "description": "Jewel-coloured glass in dark leading, lit from behind.",
       "tags": [
         "colorful",
-        "minimal",
-        "scifi",
-        "retro",
-        "dark",
-        "free"
+        "elegant",
+        "art",
+        "dark"
       ],
       "previews": {
-        "home": "media/themes/neon-home-72a8f378.webp",
-        "widgets": "media/themes/neon-widgets.webp",
-        "news": "media/themes/neon-news.webp"
+        "home": "media/themes/stained-home-298a21ab.webp",
+        "widgets": "media/themes/stained-widgets.webp",
+        "news": "media/themes/stained-news.webp"
       },
-      "colors": []
+      "colors": [
+        "#0E0C16",
+        "#1B3F8B",
+        "#B3202A"
+      ]
+    },
+    {
+      "id": "chubby",
+      "title": "Chubby",
+      "group": "Illustrated",
+      "description": "Fat outlines, candy colours, a little picture for every app.",
+      "tags": [
+        "cute",
+        "colorful",
+        "cartoon",
+        "pastel",
+        "art",
+        "live"
+      ],
+      "previews": {
+        "home": "media/themes/chubby-home-455677d8.webp",
+        "widgets": "media/themes/chubby-widgets.webp",
+        "news": "media/themes/chubby-news.webp"
+      },
+      "colors": [
+        "#FFF6EA",
+        "#FFD766",
+        "#FF9DB6"
+      ]
     },
     {
       "id": "inkwash",
@@ -344,6 +236,52 @@ const THEME_CATALOG = {
         "news": "media/themes/inkwash-news.webp"
       },
       "colors": []
+    },
+    {
+      "id": "nouveau",
+      "title": "Art Nouveau",
+      "group": "Illustrated",
+      "description": "Whiplash vines and lilies, the way 1900 drew them.",
+      "tags": [
+        "flowers",
+        "elegant",
+        "retro",
+        "art",
+        "nature"
+      ],
+      "previews": {
+        "home": "media/themes/nouveau-home-faa16fc9.webp",
+        "widgets": "media/themes/nouveau-widgets.webp",
+        "news": "media/themes/nouveau-news.webp"
+      },
+      "colors": [
+        "#F3EAD3",
+        "#C9B77A",
+        "#7C8B4A"
+      ]
+    },
+    {
+      "id": "bauhaus",
+      "title": "Bauhaus",
+      "group": "Ink & print",
+      "description": "Red, yellow, blue and black. Flat shapes and thin rules.",
+      "tags": [
+        "minimal",
+        "colorful",
+        "retro",
+        "art",
+        "free"
+      ],
+      "previews": {
+        "home": "media/themes/bauhaus-home-83c59076.webp",
+        "widgets": "media/themes/bauhaus-widgets.webp",
+        "news": "media/themes/bauhaus-news.webp"
+      },
+      "colors": [
+        "#EEE7D8",
+        "#D4352A",
+        "#F0B323"
+      ]
     },
     {
       "id": "foresttea",
@@ -374,73 +312,31 @@ const THEME_CATALOG = {
       ]
     },
     {
-      "id": "stained",
-      "title": "Stained glass",
+      "id": "stitchedsea",
+      "title": "Stitched Sea",
       "group": "Illustrated",
-      "description": "Jewel-coloured glass in dark leading, lit from behind.",
+      "description": "A sun, gulls and a harbour, every bit of it sewn in thread.",
       "tags": [
-        "colorful",
-        "elegant",
-        "art",
-        "dark"
-      ],
-      "previews": {
-        "home": "media/themes/stained-home-298a21ab.webp",
-        "widgets": "media/themes/stained-widgets.webp",
-        "news": "media/themes/stained-news.webp"
-      },
-      "colors": [
-        "#0E0C16",
-        "#1B3F8B",
-        "#B3202A"
-      ]
-    },
-    {
-      "id": "christmas",
-      "title": "Christmas",
-      "group": "Holidays",
-      "description": "Pine green, deep red, and snow settling on the hills.",
-      "tags": [
-        "christmas",
-        "green",
-        "red",
-        "cozy",
-        "holiday",
-        "live",
-        "winter"
-      ],
-      "previews": {
-        "home": "media/themes/christmas-home-a215fb42.webp",
-        "widgets": "media/themes/christmas-widgets.webp",
-        "news": "media/themes/christmas-news.webp"
-      },
-      "colors": [
-        "#C6D8E4",
-        "#EEF2F1",
-        "#FFFFFF"
-      ]
-    },
-    {
-      "id": "new_york",
-      "title": "New York",
-      "group": "50 States",
-      "description": "The skyline at dusk, the stone bridge, the statue in the harbor.",
-      "tags": [
-        "city",
-        "usa",
+        "handmade",
+        "ocean",
+        "bird",
+        "lighthouse",
+        "blue",
         "travel",
+        "art",
         "dark",
-        "free"
+        "nature",
+        "animals"
       ],
       "previews": {
-        "home": "media/themes/new_york-home-aeeb7bf6.webp",
-        "widgets": "media/themes/new_york-widgets.webp",
-        "news": "media/themes/new_york-news.webp"
+        "home": "media/themes/stitchedsea-home-859ad383.webp",
+        "widgets": "media/themes/stitchedsea-widgets.webp",
+        "news": "media/themes/stitchedsea-news.webp"
       },
       "colors": [
-        "#1F2152",
-        "#8A5593",
-        "#3B3072"
+        "#000000",
+        "#1E3480",
+        "#E3A23A"
       ]
     },
     {
@@ -461,20 +357,137 @@ const THEME_CATALOG = {
         "news": "media/themes/davinci-news.webp"
       },
       "colors": []
+    },
+    {
+      "id": "antibes",
+      "title": "Antibes",
+      "group": "Retro",
+      "description": "An aerial view of the Riviera, with striped parasols along a limestone quay.",
+      "tags": [
+        "beach",
+        "ocean",
+        "travel",
+        "retro",
+        "blue",
+        "summer",
+        "nature"
+      ],
+      "previews": {
+        "home": "media/themes/antibes-home-1dac1732.webp",
+        "widgets": "media/themes/antibes-widgets.webp",
+        "news": "media/themes/antibes-news.webp"
+      },
+      "colors": [
+        "#F6E9C4",
+        "#226B92",
+        "#C14A35"
+      ]
+    },
+    {
+      "id": "cherrybomb",
+      "title": "Cherry Bomb",
+      "group": "Ink & print",
+      "description": "Two red cherries among scrawled slogans. Make your own rules.",
+      "tags": [
+        "fruit",
+        "quotes",
+        "edgy",
+        "red",
+        "print",
+        "art",
+        "food"
+      ],
+      "previews": {
+        "home": "media/themes/cherrybomb-home-f534d322.webp",
+        "widgets": "media/themes/cherrybomb-widgets.webp",
+        "news": "media/themes/cherrybomb-news.webp"
+      },
+      "colors": [
+        "#EDE6D8",
+        "#D8D0C0",
+        "#151515"
+      ]
+    },
+    {
+      "id": "controlroom",
+      "title": "Control Room",
+      "group": "Retro",
+      "description": "A retro machine's control panel: dials, lamps and gauges in coral.",
+      "tags": [
+        "retro",
+        "machine",
+        "dark",
+        "orange",
+        "minimal"
+      ],
+      "previews": {
+        "home": "media/themes/controlroom-home-94c95ea3.webp",
+        "widgets": "media/themes/controlroom-widgets.webp",
+        "news": "media/themes/controlroom-news.webp"
+      },
+      "colors": [
+        "#24252D",
+        "#E8664A",
+        "#8E9A84"
+      ]
+    },
+    {
+      "id": "eink",
+      "title": "E-ink",
+      "group": "Retro",
+      "description": "Warm paper, ink and three greys. Square, flat, no colour.",
+      "tags": [
+        "minimal",
+        "monochrome",
+        "calm",
+        "white",
+        "retro"
+      ],
+      "previews": {
+        "home": "media/themes/eink-home-fca0ad36.webp",
+        "widgets": "media/themes/eink-widgets.webp",
+        "news": "media/themes/eink-news.webp"
+      },
+      "colors": []
+    },
+    {
+      "id": "desertglow",
+      "title": "Desert Glow",
+      "group": "Mood",
+      "description": "Saguaros and cholla glowing at sundown under a spire of rock.",
+      "tags": [
+        "desert",
+        "photo",
+        "sunset",
+        "mountains",
+        "dark",
+        "nature",
+        "sky"
+      ],
+      "previews": {
+        "home": "media/themes/desertglow-home-64c373d8.webp",
+        "widgets": "media/themes/desertglow-widgets.webp",
+        "news": "media/themes/desertglow-news.webp"
+      },
+      "colors": [
+        "#1A2236",
+        "#3A2620",
+        "#E08A3A"
+      ]
     }
   ],
   "featured": [
     "starry",
     "pillowfight",
-    "papercut",
+    "popart",
     "chubby",
     "crayon",
+    "antibes",
+    "controlroom",
+    "stitchedsea",
     "nouveau",
-    "popart",
-    "bauhaus",
-    "blueprint",
-    "aurora",
+    "cel",
     "volcano",
-    "cel"
+    "papercut"
   ]
 };
