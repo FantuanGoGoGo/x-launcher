@@ -18,31 +18,26 @@ const detail = {
   credit: document.querySelector('#preview-credit'),
   retry: document.querySelector('#retry-preview'),
   buttons: [...document.querySelectorAll('#preview-controls button')],
+  tabs: document.querySelector('#preview-tabs'),
 };
 const exhibit = {
   title: document.querySelector('#feature-title'),
-  art: document.querySelector('#feature-art'),
-  phones: [...document.querySelectorAll('[data-feature-slot]')],
+  deck: document.querySelector('#theme-deck'),
   play: document.querySelector('#play-feature'),
   status: document.querySelector('#feature-status'),
   index: document.querySelector('#feature-index'),
-  rail: document.querySelector('.exhibit-phones'),
 };
 const screens = {home: 'home screen', widgets: 'widget page', news: 'news page'};
 let featureIndex = 0;
 let featureTimer = null;
 let shownTheme = null;
 let previousFocus = null;
+let galleryStyle = 0;
 
 const simplify = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 const index = new Map(themes.map(theme =>
   [theme.id, simplify([theme.title, theme.group, theme.description, ...theme.tags].join(' '))]
 ));
-
-function palette(theme) {
-  const colors = theme.colors.filter(color => /^#[0-9a-f]{6}$/i.test(color));
-  return [colors[1] || colors[0] || '#7c8caa', colors[2] || colors[0] || '#263653'];
-}
 
 function loadPreview(image, path, alt = '', onState = () => {}) {
   const original = new URL(path, document.baseURI);
@@ -101,16 +96,32 @@ function createCard(theme) {
 
 function renderGallery() {
   const tokens = simplify(gallery.search.value.trim()).split(/\s+/).filter(Boolean);
-  const matched = themes.filter(theme => tokens.every(word => index.get(theme.id).includes(word)));
+  const matched = themes.filter(theme => {
+    const illustrated = theme.group === 'Illustrated';
+    const matchesStyle = galleryStyle === 0 || (galleryStyle === 1 ? illustrated : !illustrated);
+    return matchesStyle && tokens.every(word => index.get(theme.id).includes(word));
+  });
   gallery.grid.replaceChildren(...matched.map(createCard));
   gallery.count.textContent = matched.length + (matched.length === 1 ? ' theme' : ' themes');
   gallery.empty.hidden = matched.length !== 0;
 }
 gallery.search.addEventListener('input', renderGallery);
+const styleControl = document.querySelector('#theme-style');
+styleControl.addEventListener('change', event => {
+  galleryStyle = event.detail.index;
+  renderGallery();
+});
 document.querySelector('#reset-filter').addEventListener('click', () => {
   gallery.search.value = '';
   renderGallery();
   gallery.search.focus();
+});
+
+document.querySelector('#browse-themes').addEventListener('click', () => {
+  const destination = document.querySelector('#gallery');
+  if (location.hash !== '#gallery') history.pushState(null, '', '#gallery');
+  destination.scrollIntoView();
+  gallery.search.focus({preventScroll: true});
 });
 
 function setPreview(screen) {
@@ -118,6 +129,7 @@ function setPreview(screen) {
   detail.credit.hidden = screen !== 'news';
   loadPreview(detail.image, shownTheme.previews[screen], shownTheme.title + ' ' + screens[screen],
     state => { detail.retry.hidden = state !== 'failed'; });
+  if (detail.tabs.value !== screen) detail.tabs.selected = Object.keys(screens).indexOf(screen);
   for (const button of detail.buttons) button.setAttribute('aria-pressed', String(button.dataset.screen === screen));
 }
 function openTheme(theme) {
@@ -132,6 +144,7 @@ function openTheme(theme) {
   renderFeedback(detail.dialog.querySelector(".feedback-actions"), theme);
   detail.dialog.showModal();
 }
+detail.tabs.addEventListener('change', event => setPreview(event.detail.value));
 for (const button of detail.buttons) button.addEventListener('click', () => setPreview(button.dataset.screen));
 detail.retry.addEventListener('click', () => setPreview(detail.device.dataset.screen));
 document.querySelector('#close-detail').addEventListener('click', () => detail.dialog.close());
@@ -151,27 +164,7 @@ function renderFeature(announce = true) {
   exhibit.title.textContent = theme.title;
   exhibit.index.textContent = String(featureIndex + 1).padStart(2, '0') + ' / ' + featuredThemes.length;
 
-  const [start, end] = palette(theme);
-  exhibit.art.style.setProperty('--exhibit-a', start);
-  exhibit.art.style.setProperty('--exhibit-b', end);
-
-  const placements = [-2,-1,0,1,2].map(rank => ({rank, theme: themeAt(rank)}));
-  const wanted = new Set(placements.map(entry => entry.theme.id));
-  const incoming = exhibit.phones.filter(button => !wanted.has(button.dataset.theme));
-  for (const {rank, theme: displayed} of placements) {
-    const existing = exhibit.phones.find(button => button.dataset.theme === displayed.id);
-    const button = existing || incoming.shift();
-    if (!existing) {
-      const image = button.querySelector('img');
-      button.dataset.theme = displayed.id;
-      loadPreview(image, displayed.previews.home);
-      button.dataset.arriving = '';
-    }
-    button.dataset.rank = String(rank);
-    button.tabIndex = rank === 0 ? 0 : -1;
-    button.setAttribute('aria-label', (rank === 0 ? 'Preview ' : 'Feature ') + displayed.title);
-    if (!existing) requestAnimationFrame(() => requestAnimationFrame(() => delete button.dataset.arriving));
-  }
+  if (exhibit.deck.index !== featureIndex) exhibit.deck.index = featureIndex;
   if (announce) {
     exhibit.status.textContent = theme.title + ', featured theme ' + (featureIndex + 1) + ' of ' + featuredThemes.length;
   }
@@ -193,52 +186,22 @@ function setPlaying(play) {
   exhibit.play.setAttribute('aria-label', (play ? 'Pause' : 'Play') + ' featured themes');
 }
 
-document.querySelector('#previous-feature').addEventListener('click', () => stepFeature(-1));
-document.querySelector('#next-feature').addEventListener('click', () => stepFeature(1));
+for (const [id, direction] of [['previous-feature', 1], ['next-feature', -1]]) {
+  document.querySelector('#' + id).addEventListener('click', () => {
+    setPlaying(false);
+    exhibit.deck.flick(direction);
+  });
+}
 exhibit.play.addEventListener('click', () => setPlaying(featureTimer === null));
 
-let gesture = null;
-let ignoreClickUntil = 0;
-exhibit.rail.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button !== 0) return;
-  ignoreClickUntil = 0;
-  gesture = {id: event.pointerId, x: event.clientX, y: event.clientY};
-});
-exhibit.rail.addEventListener('pointercancel', () => { gesture = null; });
-window.addEventListener('pointerup', event => {
-  if (gesture?.id !== event.pointerId) return;
-  const dx = event.clientX - gesture.x;
-  const dy = event.clientY - gesture.y;
-  gesture = null;
-  if (Math.abs(dx) < 48 || Math.abs(dx) < 1.4 * Math.abs(dy)) return;
-  ignoreClickUntil = performance.now() + 300;
+exhibit.deck.items = featuredThemes;
+exhibit.deck.addEventListener('swipe', event => {
   setPlaying(false);
-  stepFeature(dx < 0 ? 1 : -1);
+  featureIndex = event.detail.index;
+  renderFeature();
 });
-exhibit.rail.addEventListener('click', event => {
-  if (event.detail > 0 && performance.now() < ignoreClickUntil) {
-    ignoreClickUntil = 0;
-    return;
-  }
-  const button = event.target.closest('[data-feature-slot]');
-  if (!button) return;
-  const distance = Number(button.dataset.rank);
-  if (distance === 0) {
-    openTheme(byId.get(button.dataset.theme));
-  } else {
-    setPlaying(false);
-    stepFeature(distance);
-  }
-});
-document.querySelector('#featured').addEventListener('keydown', event => {
-  const direction = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
-  if (!direction || event.altKey || event.ctrlKey || event.metaKey) return;
-  event.preventDefault();
-  const focusedFrame = exhibit.rail.contains(document.activeElement);
-  setPlaying(false);
-  stepFeature(direction);
-  if (focusedFrame) exhibit.rail.querySelector('[data-rank="0"]').focus({preventScroll: true});
-});
+exhibit.deck.addEventListener('preview', event => openTheme(event.detail.card));
+
 const linkedTheme = byId.get(new URLSearchParams(location.search).get('theme'));
 if (linkedTheme && featuredIds.has(linkedTheme.id)) featureIndex = featured.indexOf(linkedTheme.id);
 renderFeature(false);

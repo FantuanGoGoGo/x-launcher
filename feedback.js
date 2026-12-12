@@ -23,6 +23,7 @@ function renderFeedback(actions, theme) {
   actions.dataset.subject = theme.id;
   actions.setAttribute('aria-label', 'Feedback on ' + theme.title);
   like.setAttribute('aria-pressed', String(liked));
+  like.setAttribute('aria-label', liked ? 'Liked' : 'Like');
   like.title = liked ? 'You liked this theme' : 'Send a private like to the developer';
   like.disabled = pendingLikes.has(theme.id);
   like.querySelector('span').textContent = liked ? 'Liked' : 'Like';

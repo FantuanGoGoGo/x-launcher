@@ -7,7 +7,7 @@
 <meta name="description" content="Explore 20 illustrated Android launcher themes. Preview the home screen, widgets, and news in each style.">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<meta name="theme-color" content="#12100e">
+<meta name="theme-color" content="#fffdfa">
 <meta property="og:title" content="X Launcher Theme Gallery">
 <meta property="og:description" content="Browse 20 X Launcher themes and see how each styles your home screen, widgets, and news.">
 <meta property="og:image" content="https://fantuangogogo.github.io/x-launcher/media/demo-cover.jpg">
@@ -20,12 +20,17 @@
 <link rel="stylesheet" href="exhibition.css?v=terracotta">
 <link rel="stylesheet" href="frame.css?v=preview-retry">
 <link rel="stylesheet" href="feedback.css?v=terracotta">
+<link rel="stylesheet" href="sakuga-home.css?v=studio-liked">
+<script defer src="sakuga-button.js"></script>
+<script defer src="sakuga-segmented.js?v=polish"></script>
+<script defer src="sakuga-swipe-deck.js"></script>
+<script defer src="sakuga-tabs.js?v=polish"></script>
 <script defer src="catalog.js?v=curated-themes"></script>
-<script defer src="feedback.js?v=gallery-20"></script>
-<script defer src="gallery.js?v=preview-retry"></script>
+<script defer src="feedback.js?v=studio-liked"></script>
+<script defer src="gallery.js?v=studio"></script>
 <script defer src="beta-download.js"></script>
 </head>
-<body class="immersive">
+<body class="immersive sakuga-home">
 <a class="skip" href="#gallery">Skip to the theme gallery</a>
 <header class="masthead" id="top">
   <div class="wrap nav">
@@ -41,23 +46,23 @@
   </div>
 </header>
 <main>
-  <section class="hero room" aria-labelledby="hero-title">
+  <section class="hero room" aria-labelledby="hero-title" data-enter>
     <div class="wrap room-layout">
       <div class="room-intro">
-        <h1 id="hero-title">The Theme Gallery.</h1>
+        <h1 id="hero-title">Android themes<br><em>with impact.</em></h1>
         <div class="room-intro-right">
-          <p>20 curated themes for Android.</p>
-          <a class="button primary room-browse" href="#gallery">Browse the collection</a>
+          <p>Explore 20 themes that change your wallpaper, icons, and clock in one tap.</p>
+          <div class="hero-actions">
+            <sakuga-button id="browse-themes">Explore themes <span aria-hidden="true">↗</span></sakuga-button>
+            <a class="button primary browse-fallback" href="#gallery">Explore themes</a>
+            <a class="hero-demo-link" href="#demo">Watch the demo</a>
+          </div>
         </div>
       </div>
       <div class="exhibit" id="featured" aria-label="Featured launcher themes">
-        <div class="exhibit-art" id="feature-art" aria-hidden="true"></div>
-        <div class="exhibit-phones" aria-label="Swipe or select a theme to bring it forward">
-          <button class="art-phone" type="button" data-feature-slot="0" data-rank="-2"><img alt="" width="539" height="1211" draggable="false"></button>
-          <button class="art-phone" type="button" data-feature-slot="1" data-rank="-1"><img alt="" width="539" height="1211" draggable="false"></button>
-          <button class="art-phone" type="button" data-feature-slot="2" data-rank="0"><img alt="" width="539" height="1211" draggable="false"></button>
-          <button class="art-phone" type="button" data-feature-slot="3" data-rank="1"><img alt="" width="539" height="1211" draggable="false"></button>
-          <button class="art-phone" type="button" data-feature-slot="4" data-rank="2"><img alt="" width="539" height="1211" draggable="false"></button>
+        <div class="exhibit-stage">
+          <span class="stage-label">Featured themes</span>
+          <sakuga-swipe-deck id="theme-deck"></sakuga-swipe-deck>
         </div>
         <div class="feedback-actions" id="featured-feedback" aria-label="Theme feedback">
           <button type="button" data-feedback="like"><img src="media/like-symbol.png" alt="" width="20" height="20"><span>Like</span></button>
@@ -78,10 +83,22 @@
     </div>
   </section>
 
+  <section class="demo-section" id="demo" aria-labelledby="demo-title">
+    <div class="wrap demo-layout">
+      <div class="demo-copy">
+        <h2 id="demo-title">One tap. A whole new theme.</h2>
+        <p>Watch themes change across the first and second home screens, then take a look at the widget page.</p>
+      </div>
+      <div class="video-frame"><video width="1080" height="1920" controls playsinline preload="none" poster="media/demo-cover.jpg" aria-label="X Launcher demo">
+        <source src="media/demo.mp4" type="video/mp4">
+      </video></div>
+    </div>
+  </section>
+
   <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
     <div class="wrap">
       <div class="gallery-heading">
-        <h2 id="gallery-title">The collection.</h2>
+        <h2 id="gallery-title">The theme collection.</h2>
         <div class="search-field">
           <label for="theme-search">Search themes</label>
           <span class="search-mark" aria-hidden="true"></span>
@@ -89,6 +106,7 @@
         </div>
       </div>
       <div class="gallery-tools">
+        <sakuga-segmented id="theme-style" options="All,Illustrated,Other"></sakuga-segmented>
         <p class="result-count" id="result-count" role="status"></p>
       </div>
       <div class="theme-grid" id="theme-grid"></div>
@@ -99,17 +117,6 @@
     </div>
   </section>
 
-  <section class="demo-section" id="demo" aria-labelledby="demo-title">
-    <div class="wrap demo-layout">
-      <div class="demo-copy">
-        <h2 id="demo-title">One tap changes the whole look.</h2>
-        <p>Watch themes change across the first and second home screens, then take a look at the widget page.</p>
-      </div>
-      <video width="1080" height="1920" controls playsinline preload="none" poster="media/demo-cover.jpg" aria-label="X Launcher demo">
-        <source src="media/demo.mp4" type="video/mp4">
-      </video>
-    </div>
-  </section>
 </main>
 <footer class="closing" id="beta">
   <div class="wrap footer-layout">
@@ -123,6 +130,7 @@
       <p id="beta-download-status" role="status">Checking download availability…</p>
     </div>
   </div>
+  <div class="wrap footer-credit"><a href="https://github.com/finktheartist/sakuga-vfx">Motion components by Sakuga VFX</a></div>
 </footer>
 
 <dialog id="theme-dialog" aria-labelledby="detail-title">
@@ -130,20 +138,25 @@
     <button class="close-detail" id="close-detail" type="button" aria-label="Close theme preview">×</button>
     <div class="detail-art" id="detail-art">
       <div class="detail-device"><img id="detail-image" alt="" width="539" height="1211" decoding="async"></div>
+      <p id="preview-credit" class="preview-credit" hidden>
+        <a href="https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/">News image credits</a>
+      </p>
     </div>
     <div class="detail-copy">
       <p class="eyebrow" id="detail-group"></p>
       <h2 id="detail-title"></h2>
       <p class="detail-description" id="detail-description"></p>
+      <sakuga-tabs id="preview-tabs" label="Choose a preview screen">
+        <option value="home">Home</option>
+        <option value="widgets">Widgets</option>
+        <option value="news">News</option>
+      </sakuga-tabs>
       <div class="preview-controls" id="preview-controls" aria-label="Choose a preview screen">
         <button type="button" data-screen="home" aria-pressed="true">Home</button>
         <button type="button" data-screen="widgets" aria-pressed="false">Widgets</button>
         <button type="button" data-screen="news" aria-pressed="false">News</button>
       </div>
       <button class="button" id="retry-preview" type="button" hidden>Reload screenshot</button>
-      <p id="preview-credit" class="preview-credit" hidden>
-        <a href="https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/">News image credits</a>
-      </p>
       <div class="feedback-actions" id="detail-feedback" aria-label="Theme feedback">
           <button type="button" data-feedback="like"><img src="media/like-symbol.png" alt="" width="20" height="20"><span>Like</span></button>
           <button type="button" data-feedback="comment"><img src="media/comment-symbol.png" alt="" width="20" height="20"><span>Comment</span></button>
